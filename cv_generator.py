@@ -103,7 +103,7 @@ pdf_sections = {
     "Professional Summary": "Professional Summary",
     "Technical Skills": "Technical Skills",
     "Professional Experience": "Professional Experience",
-    "Side Projects": "Projects",
+    "Projects": "Projects",
     "Education": "Education",
     "Languages": "Languages",
 }
@@ -114,6 +114,12 @@ for heading, body in sections:
     if key is None:
         continue
     included.add(key)
+    # In the PDF, languages follow education without a separate heading; the README keeps both sections.
+    if key == "Languages":
+        content[-1].keepWithNext = True
+        lang = " ".join(body).replace("French: native. English: professional.", "French (native), English (professional)")
+        content.append(Paragraph("<b>Languages</b>: " + inline(lang), style_text))
+        continue
     content.append(Paragraph(pdf_sections[key], style_section))
     content.append(HRFlowable(width="100%", thickness=0.6, color=accent,
                               spaceBefore=0, spaceAfter=3))
@@ -140,7 +146,7 @@ for heading, body in sections:
             first = False
         for line in entry:
             if line.startswith("- "):
-                is_bullet = key in ("Professional Experience", "Side Projects")
+                is_bullet = key in ("Professional Experience", "Projects")
                 if is_bullet:
                     content.append(Paragraph(inline(line[2:]), style_bullet, bulletText="•"))
                 else:

@@ -90,10 +90,13 @@ French telehealth platform and its coaching product Cercle. Full-stack across we
 - **AI, testing & delivery**: MCP (Model Context Protocol), Intercom Fin, Jest, React Testing Library, Cypress, Storybook, CI/CD, Docker, AWS, Datadog
 - **Web3**: Solana, SPL Token, Phantom SDK, Wallet Adapter, Wagmi
 
-## 🛠️ Side Projects
+## Projects
 
-- **Jupiter Perps Dashboard** (2025): dashboard to analyze trading performance on Jupiter Perpetuals, with ROI and trade efficiency analysis (React, Solana, Jupiter API)
-- **Bridge USDC Cosmos ↔ Arbitrum** (2024): bridge UI for moving USDC between Cosmos and Arbitrum, with RPC and indexer integrations for validation (React, TypeScript, Wagmi)
+- **Multi-agent organization**: a primary router agent dispatches to specialist agents (development, legal, home automation, training); runs scheduled routines and uses Home Assistant tools (MCP, Home Assistant)
+- **Agent memory**: persistent memory per person, workstream and preferences, plus an Obsidian knowledge base shared by all agents, including OpenBot; protected rules and separate secrets vault (Obsidian, Git, RAG)
+- **HomeCenter**: self-hosted server running OpenBot, n8n workflows and backups, with outage and recovery alerts in Home Assistant (Docker, n8n, MQTT, restic)
+- **Solana tools**: Jupiter Perpetuals dashboard for ROI and trade efficiency; deduplicated read-only wallet alerts verified against the blockchain (React, TypeScript, Solana, Helius)
+- **Deck Pet**: Stream Deck plugin with an animated creature mirroring the home in read-only mode; character art made with ComfyUI (TypeScript, Home Assistant, XState)
 
 ## Education
 
