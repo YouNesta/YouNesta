@@ -6,26 +6,11 @@ Casablanca, Morocco - Open to remote (EMEA)
 
 LinkedIn: [https://www.linkedin.com/in/younesb/](https://www.linkedin.com/in/younesb/) | GitHub: [https://github.com/YouNesta](https://github.com/YouNesta)
 
-![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=flat&logo=node.js&logoColor=white)
-![Solana](https://img.shields.io/badge/Solana-9945FF?style=flat&logo=solana&logoColor=white)
-![AWS](https://img.shields.io/badge/Amazon_AWS-232F3E?style=flat&logo=amazon-aws&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=flat&logo=mongodb&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat&logo=postgresql&logoColor=white)
+**[Download my complete resume (English)](Younes_Boulkaddid_CV.pdf)** | **[CV en français](Younes_Boulkaddid_CV_FR.pdf)** ([version web](README.fr.md))
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/younesb/)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/YouNesta)
 [![GitLab](https://img.shields.io/badge/GitLab-FCA326?style=for-the-badge&logo=gitlab&logoColor=white)](https://gitlab.com/YouNesta)
-[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/y0uXnesta)
-[![Discord](https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/younesta)
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/You_nesta)
-
-## 📄 Resume
-
-**[Download my complete resume (English)](Younes_Boulkaddid_CV.pdf)** | **[CV en français](Younes_Boulkaddid_CV_FR.pdf)** ([version web](README.fr.md))
 
 ## Professional Summary
 
@@ -85,8 +70,6 @@ Front-end and full-stack engineer, working with React since 2017. Built a produc
 - Migrated legacy booking and reservation flows to React
 
 ### **Freelance and early roles** — _2015 – 2018_
-
-**Freelance and early roles**
 
 The Machinery, madmoiZelle, Lemon Learning, WAMI Concept
 

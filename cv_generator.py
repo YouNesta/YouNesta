@@ -5,13 +5,13 @@ from pathlib import Path
 
 import reportlab
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.enums import TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate
+from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Table, TableStyle
 
 # README.md and README.fr.md are the single source of content for the GitHub profile and the PDFs.
 BASE_DIR = Path(__file__).resolve().parent
@@ -46,7 +46,7 @@ style_title = ParagraphStyle("title", fontName="CV-Bold", fontSize=12, leading=1
 style_contact = ParagraphStyle("contact", fontName="CV", fontSize=9.5, leading=12.5,
                                textColor=ink, spaceAfter=1)
 style_section = ParagraphStyle("section", fontName="CV-Bold", fontSize=12, leading=13.5,
-                               textColor=accent, spaceBefore=3, spaceAfter=1, keepWithNext=True)
+                               textColor=accent, spaceBefore=4, spaceAfter=2.5, keepWithNext=True)
 style_company = ParagraphStyle("company", fontName="CV-Bold", fontSize=10.5, leading=13,
                                textColor=ink, spaceBefore=2, spaceAfter=1, keepWithNext=True)
 style_text = ParagraphStyle("text", fontName="CV", fontSize=9.3, leading=10.5,
@@ -54,6 +54,10 @@ style_text = ParagraphStyle("text", fontName="CV", fontSize=9.3, leading=10.5,
 style_bullet = ParagraphStyle("bullet", parent=style_text, leftIndent=11,
                               bulletIndent=1, bulletFontName="CV", bulletFontSize=9.5,
                               spaceAfter=1)
+style_entry = ParagraphStyle("entry", parent=style_company, fontName="CV",
+                             spaceBefore=0, spaceAfter=0)
+style_period = ParagraphStyle("period", parent=style_entry, fontName="CV-Italic",
+                              fontSize=9.5, alignment=TA_RIGHT)
 style_intro = ParagraphStyle("intro", parent=style_text, keepWithNext=True)
 style_skill = ParagraphStyle("skill", parent=style_text, spaceAfter=1.5)
 style_tech = ParagraphStyle("tech", parent=style_text, spaceBefore=1.5)
@@ -62,6 +66,8 @@ style_tech = ParagraphStyle("tech", parent=style_text, spaceBefore=1.5)
 def inline(text):
     """Convert the inline Markdown used by the CV to ReportLab markup."""
     text = escape(text, quote=False)
+    # Show short addresses in the PDF; the link itself keeps the full URL.
+    text = re.sub(r"\[https://(?:www\.)?([^\]]+?)/?\]", r"[\1]", text)
     text = re.sub(
         r"\[([^\]]+)\]\(([^)]+)\)",
         lambda m: f'<link href="{m.group(2)}" color="#4c1d75">{m.group(1)}</link>',
@@ -101,6 +107,7 @@ def build(readme, output, pdf_sections, languages, languages_label, bulleted):
         Paragraph(inline(header[3]), style_contact),
     ]
 
+    width = A4[0] - 3.0 * cm - 12  # page minus side margins and frame padding
     included = set()
     for heading, body in sections:
         key = next((k for k in pdf_sections if heading == k or heading.endswith(" " + k)), None)
@@ -108,14 +115,9 @@ def build(readme, output, pdf_sections, languages, languages_label, bulleted):
             continue
         included.add(key)
         # In the PDF, languages follow education without a separate heading; the README keeps both sections.
-        if key == languages:
-            content[-1].keepWithNext = True
-            lang = " ".join(body).replace("French: native. English: professional.", "French (native), English (professional)")
-            content.append(Paragraph(languages_label + inline(lang), style_text))
-            continue
         content.append(Paragraph(pdf_sections[key], style_section))
         content.append(HRFlowable(width="100%", thickness=0.6, color=accent,
-                                  spaceBefore=0, spaceAfter=3))
+                                  spaceBefore=0, spaceAfter=3.5))
         content[-1].keepWithNext = True
 
         entries = [[]]
@@ -126,19 +128,23 @@ def build(readme, output, pdf_sections, languages, languages_label, bulleted):
 
         for entry in entries:
             if entry and entry[0].startswith("### "):
-                # One line for the role, employer and dates keeps the CV compact.
+                # Employer first, dates in their own column, so the career reads at a glance.
                 company, period = entry[0][4:].split(" — ", 1)
-                role = entry[1].removeprefix("**").removesuffix("**")
-                heading_text = (
-                    f"<b>{inline(role)}</b> — {inline(period)}"
-                    if company == f"**{role}**"
-                    else f"<b>{inline(role)}</b> — {inline(company)} — {inline(period)}"
-                )
-                content.append(Paragraph(
-                    heading_text,
-                    ParagraphStyle("entry", parent=style_company, fontName="CV"),
-                ))
-                entry = entry[2:]
+                company = company.strip("*")
+                has_role = len(entry) > 1 and entry[1].startswith("**")
+                role = entry[1].strip("*") if has_role else ""
+                left = f"<b>{inline(company)}</b>" + (f"  ·  {inline(role)}" if role else "")
+                row = Table([[Paragraph(left, style_entry),
+                              Paragraph(inline(period.strip("_")), style_period)]],
+                            colWidths=[width - 2.8 * cm, 2.8 * cm],
+                            spaceBefore=2.5, spaceAfter=1)
+                row.setStyle(TableStyle([
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                    ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+                    ("VALIGN", (0, 0), (-1, -1), "BOTTOM")]))
+                row.keepWithNext = True
+                content.append(row)
+                entry = entry[2:] if has_role else entry[1:]
                 first = True
             else:
                 first = False

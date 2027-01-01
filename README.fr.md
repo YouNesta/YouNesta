@@ -65,8 +65,6 @@ Ingénieur front-end et full-stack, je travaille avec React depuis 2017. Chez Ch
 
 ### **Freelance et premières expériences** — _2015 – 2018_
 
-**Freelance et premières expériences**
-
 The Machinery, madmoiZelle, Lemon Learning, WAMI Concept
 
 ## Compétences techniques
