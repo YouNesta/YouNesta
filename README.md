@@ -37,13 +37,12 @@ Front-end and full-stack engineer working with React and TypeScript. Built a pro
 
 **Senior Full-Stack Engineer – Telehealth Platform**
 
-French telehealth platform (consultations, pharmacy, patient follow-up) and its coaching product Cercle. Full-stack across 7 repositories, from the patient front-end to the Cercle mobile app.
+French telehealth platform and its coaching product Cercle. Full-stack across web, API and mobile.
 
-- Built an MCP server on the OMS that gives the Intercom Fin AI agent 7 patient tools (consultations, prescriptions, bills, deliveries), with JWT patient auth, a kill switch and Datadog logging
-- Shipped the consultation and messaging flow, including regulatory call tracking, released behind feature flags
-- Built pharmacy funnel and patient space features, such as the Body Reset program and a Withings smart scale section, plus an outro A/B test
-- Extended the Cercle mobile app (Expo / React Native) and the coach tools in Cercle Core on Stream Chat, and restricted coach access to patient data
-- Split the PostHog and Datadog integrations into feature-based modules, and improved CI, Dependabot and the E2E setup
+- Built a production MCP server that lets the Intercom Fin AI agent answer patients from live order data (consultations, prescriptions, deliveries), with patient auth and monitoring
+- Shipped patient-facing features across the consultation, messaging and pharmacy flows, released behind feature flags and A/B tests
+- Extended the Cercle coaching app (Expo / React Native) and its coach tools
+- Reworked the analytics and monitoring integrations, CI and end-to-end tests
 
 ### **[Ynexis / Yakeey](https://yakeey.com/)** — _2025_
 
