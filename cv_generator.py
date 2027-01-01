@@ -47,10 +47,10 @@ style_title = ParagraphStyle("title", fontName="CV-Bold", fontSize=12, leading=1
 style_contact = ParagraphStyle("contact", fontName="CV", fontSize=9.5, leading=12.5,
                                textColor=ink, spaceAfter=1)
 style_section = ParagraphStyle("section", fontName="CV-Bold", fontSize=12, leading=14,
-                               textColor=accent, spaceBefore=7, spaceAfter=2, keepWithNext=True)
+                               textColor=accent, spaceBefore=5, spaceAfter=1, keepWithNext=True)
 style_company = ParagraphStyle("company", fontName="CV-Bold", fontSize=10.5, leading=13.5,
-                               textColor=ink, spaceBefore=5, spaceAfter=2, keepWithNext=True)
-style_text = ParagraphStyle("text", fontName="CV", fontSize=9.6, leading=11.8,
+                               textColor=ink, spaceBefore=3, spaceAfter=1, keepWithNext=True)
+style_text = ParagraphStyle("text", fontName="CV", fontSize=9.6, leading=11.2,
                             textColor=ink, spaceAfter=2, alignment=TA_LEFT)
 style_bullet = ParagraphStyle("bullet", parent=style_text, leftIndent=11,
                               bulletIndent=1, bulletFontName="CV", bulletFontSize=9.5,
@@ -159,7 +159,7 @@ if missing:
 doc = SimpleDocTemplate(
     output_path_final, pagesize=A4,
     rightMargin=1.7 * cm, leftMargin=1.7 * cm,
-    topMargin=1.3 * cm, bottomMargin=1.3 * cm, initialFontName="CV",
+    topMargin=1.1 * cm, bottomMargin=1.0 * cm, initialFontName="CV",
     title=f"{name} - CV", author=name, subject=title,
 )
 

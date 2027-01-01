@@ -29,7 +29,7 @@ LinkedIn: [https://www.linkedin.com/in/younesb/](https://www.linkedin.com/in/you
 
 ## Professional Summary
 
-Front-end and full-stack engineer working with React and TypeScript. Built a production MCP server for the Intercom Fin AI agent at Charles.co. Previously Tech Lead at Ynexis / Yakeey, responsible for the architecture, development and integration of AI-based real estate estimation models.
+Front-end and full-stack engineer working with React and TypeScript. Built a production MCP server for the Intercom Fin AI agent at Charles.co. Previously Tech Lead at Ynexis / Yakeey, in charge of the architecture, development and integration of AI-based real estate estimation models.
 
 ## 💼 Professional Experience
 
@@ -37,118 +37,65 @@ Front-end and full-stack engineer working with React and TypeScript. Built a pro
 
 **Senior Full-Stack Engineer – Telehealth Platform**
 
-Charles.co is a French telehealth platform (online consultations, pharmacy, patient follow-up) and Cercle its patient coaching product. Full-stack engineer across 7 repositories: patient front-end, OMS back-office, Cercle mobile app, Cercle Core and onboarding.
+French telehealth platform (consultations, pharmacy, patient follow-up) and its coaching product Cercle. Full-stack across 7 repositories, from the patient front-end to the Cercle mobile app.
 
-- Built an MCP server on the OMS exposing 7 patient tools (consultations, prescriptions, bills, deliveries) to the Intercom Fin AI agent, secured with JWT patient auth, a kill switch and Datadog logging
-- Shipped the consultation and messaging flow: closing modal, regulatory call tracking, "no call needed" options, messaging page, feature-flagged rollouts
-- Developed pharmacy funnel and patient space features: Body Reset program, Withings smart scale section, outro A/B test
-- Delivered Cercle mobile app features (Expo / React Native): weekly-protocol reminders, progress charts, PostHog tracking, Android SDK and build upgrades
-- Extended Cercle Core coach tooling on Stream Chat: broadcast messaging, search, patient notes, check-in tools, and hardened coach-scoped access to patient data
-- Re-architected PostHog and Datadog into agnostic, feature-based modules; improved CI, Dependabot and E2E setup
+- Built an MCP server on the OMS that gives the Intercom Fin AI agent 7 patient tools (consultations, prescriptions, bills, deliveries), with JWT patient auth, a kill switch and Datadog logging
+- Shipped the consultation and messaging flow, including regulatory call tracking, released behind feature flags
+- Built pharmacy funnel and patient space features, such as the Body Reset program and a Withings smart scale section, plus an outro A/B test
+- Extended the Cercle mobile app (Expo / React Native) and the coach tools in Cercle Core on Stream Chat, and restricted coach access to patient data
+- Split the PostHog and Datadog integrations into feature-based modules, and improved CI, Dependabot and the E2E setup
 
-**Tech**: React, React Native, Expo, TypeScript, Vite, Zustand, Ruby on Rails, PostgreSQL, RSpec, MCP, Intercom Fin, Stream Chat, PostHog, Datadog
 
 ### **[Ynexis / Yakeey](https://yakeey.com/)** — _2025_
 
 **Tech Lead – Real Estate Estimation Platform**
 
-Ynexis develops advanced real estate estimation tools for real estate agents and professionals.
-
-- Responsible for the architecture, development, and integration of AI-based estimation models
-- Created internal tools for model performance measurement and maintained the sales and purchase platform
-- Implemented a design system ensuring brand consistency across all interfaces
-
-**Tech**: React, Next.js, React Testing Library, Vite, ApexCharts, Rechart, MUI, Redux, TypeScript, Storybook, Cypress, Zustand, Tailwind, Jest, SWC
+- Owned the architecture, development and integration of AI-based estimation models
+- Built internal tools to measure model performance, and maintained the sales and purchase platform
+- Set up a design system shared by all the product interfaces
 
 ### **The Fountain** — _July to December 2024_
 
 **Front-end Engineer – Community Game Platform (Web3)**
 
-The Fountain is a Web3 tool enabling memecoin communities to create token-based games.
-
-- Designed and developed the front-end architecture, integrated Solana wallets
-- Implemented randomized reward mechanisms connected to SPL token treasuries
-
-**Tech**: React, Solana, Vite, React Testing Library, Redux Toolkit, Wagmi, TanStack Query, Zustand, Phantom SDK, SPL Token JS, Tailwind, Jest
+- Designed the front-end architecture and integrated Solana wallets
+- Built randomized reward mechanics connected to SPL token treasuries
 
 ### **Top Music** — _April 2023 – May 2024_
 
 **Lead React Developer**
 
-TopMusic is a Christian music streaming platform offering a tipping system for artists.
-
-- Defined front-end architecture, built streaming interfaces
-- Integrated tracking and payments, and led front-end delivery
-
-**Tech**: React, Next.js, Styled Components, Jest, React Testing Library, Redux, TypeScript, Storybook, Mangopay, Git, Vercel
+- Defined the front-end architecture of a Christian music streaming platform with artist tipping, built the streaming interfaces and integrated tracking and Mangopay payments
 
 ### **[VEEPEE](https://www.veepee.fr/)** — _October 2022 – February 2023_
 
 **React Developer**
 
-Veepee is a European leader in private online sales.
-
-- Refactored the vacation booking flow, developed new front-end components
-- Improved development standards in collaboration with product teams
-
-**Tech**: React, Next.js, Styled Components, Jest, Enzyme, React Testing Library, Redux, TypeScript, Storybook, GitLab
+- Refactored the vacation booking flow and built new front-end components for the private sales platform
 
 ### **[DEEZER](https://www.deezer.com/)** — _January 2022 – October 2022_
 
 **React Developer**
 
-Deezer is a global streaming service operating in over 180 countries.
-
-- Implemented customer data platform integration, marketing standalones
-- Developed editorialized content systems
-
-**Tech**: React, Next.js, Styled Components, Jest, Enzyme, React Testing Library, Redux, TypeScript, Storybook, Cypress
+- Integrated a customer data platform, built marketing standalone pages and editorialized content systems
 
 ### **[LEBONCOIN](https://www.leboncoin.fr/)** — _July 2018 – January 2022_
 
 **React Developer**
 
-Leboncoin is France's largest classified ads platform.
-
-- Migrated legacy booking and reservation flows to React
-- Developed purchase options, integrated payments and delivery APIs
-- Produced promotional visuals
-
-**Tech**: React, Next.js, Styled Components, Jest, Enzyme, React Testing Library, Redux, TypeScript, Storybook, Cypress
+- Migrated legacy booking and reservation flows to React, built purchase options and integrated payment and delivery APIs
 
 ## Technical Skills
 
-- **Front-end**: React, Next.js, React Native, TypeScript, JavaScript (ES6+), HTML, CSS
-- **State Management & APIs**: Redux, Zustand, TanStack Query, React Query, GraphQL, REST
-- **UI & Testing**: Tailwind, Styled Components, Storybook, Jest, React Testing Library, Cypress
-- **Back-end**: Node.js, Express, Ruby on Rails, PostgreSQL, MongoDB, JWT, OAuth2
-- **AI & Engineering Practices**: MCP (Model Context Protocol), Code Review, Design System Development
-- **Tools & Delivery**: Git, Vite, Webpack, Docker, AWS, CI/CD, Datadog
-- **Web3**: Solana, SPL Token, Wagmi
+- **Front-end**: React, Next.js, React Native (Expo), TypeScript, JavaScript, Redux, Zustand, TanStack Query (React Query)
+- **Back-end & APIs**: Node.js, Express, Ruby on Rails, PostgreSQL, MongoDB, GraphQL, REST
+- **AI, testing & delivery**: MCP (Model Context Protocol), Intercom Fin, Jest, React Testing Library, Cypress, Storybook, CI/CD, Docker, AWS, Datadog
+- **Web3**: Solana, SPL Token, Phantom SDK, Wagmi
 
 ## 🛠️ Side Projects
 
-### **Bridge USDC Cosmos ↔ Arbitrum** — _2024_
-
-**Full-Stack Developer – Cross-chain Bridge**
-
-Personal project bridging USDC across Cosmos and Arbitrum ecosystems.
-
-- Designed the bridge UI, managed blockchain interactions
-- Handled RPC/indexer integrations for real-time validation
-
-**Tech**: React, TypeScript, Wagmi, Ethers.js, Vite, GraphQL, Cosmos SDK, Arbitrum SDK, Tailwind, Zustand, Jest
-
-### **Jupiter Perps Dashboard** — _2025_
-
-**Developer – Performance Tracking Tool (Solana)**
-
-Personal dashboard for analyzing trading performance on Jupiter Perpetuals (Solana).
-
-- Built data aggregation modules and visualization dashboards
-- Developed ROI and trade efficiency analysis tools
-
-**Tech**: React, Solana, Jupiter API, Vite, ApexCharts, Zustand, Tailwind, React Testing Library, Jest
+- **Jupiter Perps Dashboard** (2025): dashboard to analyze trading performance on Jupiter Perpetuals, with ROI and trade efficiency analysis (React, Solana, Jupiter API)
+- **Bridge USDC Cosmos ↔ Arbitrum** (2024): bridge UI for moving USDC between Cosmos and Arbitrum, with RPC and indexer integrations for validation (React, TypeScript, Wagmi)
 
 ## Education
 
@@ -156,8 +103,7 @@ Personal dashboard for analyzing trading performance on Jupiter Perpetuals (Sola
 
 ## Languages
 
-- **French**: Native
-- **English**: Professional
+French: native. English: professional.
 
 ## 📊 GitHub Statistics
 
