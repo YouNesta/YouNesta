@@ -78,12 +78,14 @@ The Machinery, madmoiZelle, Lemon Learning, WAMI Concept
 
 ## Projets
 
-- **YourNest**: formations et contenus sur l'IA, la crypto et la domotique
-- **Image et vidéo IA en local (ComfyUI)** : workflows image et vidéo sur Apple Silicon, avec un node Python qui contourne un bug d'upscale
-- **Agents IA** : agents spécialisés sur OpenBot avec une base de connaissances commune
-- **Web3**: dashboard et extension navigateur Jupiter Perpetuals ; prototype de bridge USDC de Noble vers Ethereum Sepolia (testnet)
-- **Domotique et streaming** : overlay Twitch/OBS ; intégration Home Assistant pour Binance (soldes, cours) ; Deck Pet, plugin Stream Deck conçu et piloté par moi, codé surtout par des agents IA
-- **Autres** : un jeu sur le thème de l'hydratation, développé avec React (2026)
+**Architecture multi-agents (conception et exploitation, sur OpenBot)**
+
+- **Organisation** : 10 agents spécialisés, un seul responsable par domaine pour éviter les doublons, et un lead qui arbitre les sujets communs
+- **Contrôle qualité** : un agent critique indépendant, en lecture seule, relit les livrables à fort enjeu avant ma validation
+- **Mémoire** : instructions par agent, base de connaissances commune versionnée avec recherche sémantique, et rétrospective hebdomadaire des erreurs
+- **Gouvernance** : les règles et décisions sont protégées ; un agent propose un changement, je l'approuve
+
+**Autres projets** : YourNest (formations IA, crypto et domotique), génération d'images et de vidéos IA en local, outils de trading sur Solana et prototype de bridge USDC, intégration Home Assistant, plugin Stream Deck, overlay Twitch et jeu web sur l'hydratation.
 
 ## Formation
 
