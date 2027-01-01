@@ -13,9 +13,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate
 
-# README.md is the single source of content for both the GitHub profile and the PDF.
+# README.md and README.fr.md are the single source of content for the GitHub profile and the PDFs.
 BASE_DIR = Path(__file__).resolve().parent
-output_path_final = str(BASE_DIR / "Younes_Boulkaddid_CV.pdf")
 
 font_options = [
     ("/usr/share/fonts/truetype/liberation", (
@@ -50,7 +49,7 @@ style_section = ParagraphStyle("section", fontName="CV-Bold", fontSize=12, leadi
                                textColor=accent, spaceBefore=3, spaceAfter=1, keepWithNext=True)
 style_company = ParagraphStyle("company", fontName="CV-Bold", fontSize=10.5, leading=13,
                                textColor=ink, spaceBefore=2, spaceAfter=1, keepWithNext=True)
-style_text = ParagraphStyle("text", fontName="CV", fontSize=9.6, leading=11,
+style_text = ParagraphStyle("text", fontName="CV", fontSize=9.3, leading=10.5,
                             textColor=ink, spaceAfter=1.5, alignment=TA_LEFT)
 style_bullet = ParagraphStyle("bullet", parent=style_text, leftIndent=11,
                               bulletIndent=1, bulletFontName="CV", bulletFontSize=9.5,
@@ -78,103 +77,110 @@ def inline(text):
     return text
 
 
-lines = (BASE_DIR / "README.md").read_text(encoding="utf-8").splitlines()
-header = []
-sections = []
-for line in lines:
-    if line.startswith("## "):
-        sections.append((line[3:].strip(), []))
-    elif not sections:
-        if line.strip():
-            header.append(line.strip())
-    elif line.strip():
-        sections[-1][1].append(line.strip())
+def build(readme, output, pdf_sections, languages, languages_label, bulleted):
+    text = (BASE_DIR / readme).read_text(encoding="utf-8")
+    # What follows the horizontal rule is a page footer, not CV content.
+    lines = text.split("\n---\n")[0].splitlines()
+    header = []
+    sections = []
+    for line in lines:
+        if line.startswith("## "):
+            sections.append((line[3:].strip(), []))
+        elif not sections:
+            if line.strip():
+                header.append(line.strip())
+        elif line.strip():
+            sections[-1][1].append(line.strip())
 
-name = header[0].removeprefix("# ").strip()
-title = header[1].strip("*")
-content = [
-    Paragraph(escape(name), style_header),
-    Paragraph(inline(title), style_title),
-    Paragraph(inline(header[2]), style_contact),
-    Paragraph(inline(header[3]), style_contact),
-]
+    name = header[0].removeprefix("# ").strip()
+    title = header[1].strip("*")
+    content = [
+        Paragraph(escape(name), style_header),
+        Paragraph(inline(title), style_title),
+        Paragraph(inline(header[2]), style_contact),
+        Paragraph(inline(header[3]), style_contact),
+    ]
 
-pdf_sections = {
-    "Professional Summary": "Professional Summary",
-    "Technical Skills": "Technical Skills",
-    "Professional Experience": "Professional Experience",
-    "Projects": "Projects",
-    "Education": "Education",
-    "Languages": "Languages",
-}
-
-included = set()
-for heading, body in sections:
-    key = next((k for k in pdf_sections if heading == k or heading.endswith(" " + k)), None)
-    if key is None:
-        continue
-    included.add(key)
-    # In the PDF, languages follow education without a separate heading; the README keeps both sections.
-    if key == "Languages":
+    included = set()
+    for heading, body in sections:
+        key = next((k for k in pdf_sections if heading == k or heading.endswith(" " + k)), None)
+        if key is None:
+            continue
+        included.add(key)
+        # In the PDF, languages follow education without a separate heading; the README keeps both sections.
+        if key == languages:
+            content[-1].keepWithNext = True
+            lang = " ".join(body).replace("French: native. English: professional.", "French (native), English (professional)")
+            content.append(Paragraph(languages_label + inline(lang), style_text))
+            continue
+        content.append(Paragraph(pdf_sections[key], style_section))
+        content.append(HRFlowable(width="100%", thickness=0.6, color=accent,
+                                  spaceBefore=0, spaceAfter=3))
         content[-1].keepWithNext = True
-        lang = " ".join(body).replace("French: native. English: professional.", "French (native), English (professional)")
-        content.append(Paragraph("<b>Languages</b>: " + inline(lang), style_text))
-        continue
-    content.append(Paragraph(pdf_sections[key], style_section))
-    content.append(HRFlowable(width="100%", thickness=0.6, color=accent,
-                              spaceBefore=0, spaceAfter=3))
-    content[-1].keepWithNext = True
 
-    entries = [[]]
-    for line in body:
-        if line.startswith("### "):
-            entries.append([])
-        entries[-1].append(line)
+        entries = [[]]
+        for line in body:
+            if line.startswith("### "):
+                entries.append([])
+            entries[-1].append(line)
 
-    for entry in entries:
-        if entry and entry[0].startswith("### "):
-            # One line for the role, employer and dates keeps the CV compact.
-            company, period = entry[0][4:].split(" — ", 1)
-            role = entry[1].removeprefix("**").removesuffix("**")
-            heading_text = (
-                f"<b>{inline(role)}</b> — {inline(period)}"
-                if company == f"**{role}**"
-                else f"<b>{inline(role)}</b> — {inline(company)} — {inline(period)}"
-            )
-            content.append(Paragraph(
-                heading_text,
-                ParagraphStyle("entry", parent=style_company, fontName="CV"),
-            ))
-            entry = entry[2:]
-            first = True
-        else:
-            first = False
-        for line in entry:
-            if line.startswith("- "):
-                is_bullet = key in ("Professional Experience", "Projects")
-                if is_bullet:
-                    content.append(Paragraph(inline(line[2:]), style_bullet, bulletText="•"))
-                else:
-                    content.append(Paragraph(inline(line[2:]), style_skill))
-            elif line.startswith("**Tech**"):
-                content.append(Paragraph(inline(line), style_tech))
+        for entry in entries:
+            if entry and entry[0].startswith("### "):
+                # One line for the role, employer and dates keeps the CV compact.
+                company, period = entry[0][4:].split(" — ", 1)
+                role = entry[1].removeprefix("**").removesuffix("**")
+                heading_text = (
+                    f"<b>{inline(role)}</b> — {inline(period)}"
+                    if company == f"**{role}**"
+                    else f"<b>{inline(role)}</b> — {inline(company)} — {inline(period)}"
+                )
+                content.append(Paragraph(
+                    heading_text,
+                    ParagraphStyle("entry", parent=style_company, fontName="CV"),
+                ))
+                entry = entry[2:]
+                first = True
             else:
-                style = style_intro if first else style_text
-                content.append(Paragraph(inline(line), style))
-            first = False
+                first = False
+            for line in entry:
+                if line.startswith("- "):
+                    is_bullet = key in bulleted
+                    if is_bullet:
+                        content.append(Paragraph(inline(line[2:]), style_bullet, bulletText="•"))
+                    else:
+                        content.append(Paragraph(inline(line[2:]), style_skill))
+                elif line.startswith("**Tech**"):
+                    content.append(Paragraph(inline(line), style_tech))
+                else:
+                    style = style_intro if first else style_text
+                    content.append(Paragraph(inline(line), style))
+                first = False
 
-missing = set(pdf_sections) - included
-if missing:
-    raise ValueError(f"Missing README sections: {', '.join(sorted(missing))}")
+    missing = set(pdf_sections) - included
+    if missing:
+        raise ValueError(f"Missing README sections: {', '.join(sorted(missing))}")
 
-doc = SimpleDocTemplate(
-    output_path_final, pagesize=A4,
-    rightMargin=1.7 * cm, leftMargin=1.7 * cm,
-    topMargin=1.1 * cm, bottomMargin=1.0 * cm, initialFontName="CV",
-    title=f"{name} - CV", author=name, subject=title,
-)
+    doc = SimpleDocTemplate(
+        str(BASE_DIR / output), pagesize=A4,
+        rightMargin=1.5 * cm, leftMargin=1.5 * cm,
+        topMargin=0.8 * cm, bottomMargin=0.7 * cm, initialFontName="CV",
+        title=f"{name} - CV", author=name, subject=title,
+    )
 
 
-# No page number: on a one-page CV it only adds noise, and text extraction reads it first.
-doc.build(content)
-output_path_final
+    # No page number: on a one-page CV it only adds noise, and text extraction reads it first.
+    doc.build(content)
+
+
+def titles(*names):
+    return {n: n for n in names}
+
+
+build("README.md", "Younes_Boulkaddid_CV.pdf",
+      titles("Professional Summary", "Technical Skills", "Professional Experience",
+             "Projects", "Education", "Languages"),
+      "Languages", "<b>Languages</b>: ", ("Professional Experience", "Projects"))
+build("README.fr.md", "Younes_Boulkaddid_CV_FR.pdf",
+      titles("Profil", "Compétences techniques", "Expérience professionnelle",
+             "Projets", "Formation", "Langues"),
+      "Langues", "<b>Langues</b> : ", ("Expérience professionnelle", "Projets"))
