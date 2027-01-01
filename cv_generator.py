@@ -40,18 +40,18 @@ if os.path.isfile(arrow_path):
 ink = colors.HexColor("#1c1c1c")
 accent = colors.HexColor("#4c1d75")
 
-style_header = ParagraphStyle("header", fontName="CV-Bold", fontSize=23, leading=27,
-                              textColor=ink, spaceAfter=4)
+style_header = ParagraphStyle("header", fontName="CV-Bold", fontSize=21, leading=24,
+                              textColor=ink, spaceAfter=3)
 style_title = ParagraphStyle("title", fontName="CV-Bold", fontSize=12, leading=15,
                              textColor=accent, spaceAfter=5)
 style_contact = ParagraphStyle("contact", fontName="CV", fontSize=9.5, leading=12.5,
                                textColor=ink, spaceAfter=1)
-style_section = ParagraphStyle("section", fontName="CV-Bold", fontSize=12, leading=14,
-                               textColor=accent, spaceBefore=5, spaceAfter=1, keepWithNext=True)
-style_company = ParagraphStyle("company", fontName="CV-Bold", fontSize=10.5, leading=13.5,
-                               textColor=ink, spaceBefore=3, spaceAfter=1, keepWithNext=True)
-style_text = ParagraphStyle("text", fontName="CV", fontSize=9.6, leading=11.2,
-                            textColor=ink, spaceAfter=2, alignment=TA_LEFT)
+style_section = ParagraphStyle("section", fontName="CV-Bold", fontSize=12, leading=13.5,
+                               textColor=accent, spaceBefore=3, spaceAfter=1, keepWithNext=True)
+style_company = ParagraphStyle("company", fontName="CV-Bold", fontSize=10.5, leading=13,
+                               textColor=ink, spaceBefore=2, spaceAfter=1, keepWithNext=True)
+style_text = ParagraphStyle("text", fontName="CV", fontSize=9.6, leading=11,
+                            textColor=ink, spaceAfter=1.5, alignment=TA_LEFT)
 style_bullet = ParagraphStyle("bullet", parent=style_text, leftIndent=11,
                               bulletIndent=1, bulletFontName="CV", bulletFontSize=9.5,
                               spaceAfter=1)
@@ -136,8 +136,13 @@ for heading, body in sections:
             # One line for the role, employer and dates keeps the CV compact.
             company, period = entry[0][4:].split(" — ", 1)
             role = entry[1].removeprefix("**").removesuffix("**")
+            heading_text = (
+                f"<b>{inline(role)}</b> — {inline(period)}"
+                if company == f"**{role}**"
+                else f"<b>{inline(role)}</b> — {inline(company)} — {inline(period)}"
+            )
             content.append(Paragraph(
-                f"<b>{inline(role)}</b> — {inline(company)} — {inline(period)}",
+                heading_text,
                 ParagraphStyle("entry", parent=style_company, fontName="CV"),
             ))
             entry = entry[2:]

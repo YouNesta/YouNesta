@@ -29,7 +29,7 @@ LinkedIn: [https://www.linkedin.com/in/younesb/](https://www.linkedin.com/in/you
 
 ## Professional Summary
 
-Front-end and full-stack engineer working with React and TypeScript. Built a production MCP server for the Intercom Fin AI agent at Charles.co. Previously Tech Lead at Ynexis / Yakeey, in charge of the architecture, development and integration of AI-based real estate estimation models.
+Front-end and full-stack engineer working with React and TypeScript. Built a production MCP server for the Intercom Fin AI agent at Charles.co. Previously Senior Developer (Tech Lead) at Yakeey, in charge of the architecture, development and integration of AI-based real estate estimation models.
 
 ## 💼 Professional Experience
 
@@ -44,34 +44,34 @@ French telehealth platform and its coaching product Cercle. Full-stack across we
 - Extended the Cercle coaching app (Expo / React Native) and its coach tools
 - Reworked the analytics and monitoring integrations, CI and end-to-end tests
 
-### **[Ynexis / Yakeey](https://yakeey.com/)** — _2025_
+### **[Yakeey](https://yakeey.com/)** — _July 2024 – January 2026_
 
-**Tech Lead – Real Estate Estimation Platform**
+**Senior Developer (Tech Lead) – Real Estate Estimation**
 
 - Owned the architecture, development and integration of AI-based estimation models
 - Built internal tools to measure model performance, and maintained the sales and purchase platform
 - Set up a design system shared by all the product interfaces
 
-### **The Fountain** — _July to December 2024_
+### **Freelance Front-end Engineer** — _August 2023 – July 2024_
 
-**Front-end Engineer – Community Game Platform (Web3)**
+**Freelance Front-end Engineer**
 
-- Designed the front-end architecture and integrated Solana wallets
-- Built randomized reward mechanics connected to SPL token treasuries
+- **The Fountain** (Web3 community game platform): designed the front-end architecture, integrated Solana wallets and built randomized reward mechanics connected to SPL token treasuries
+- Worked on the Mfoundi Mall property management platform and prepared a home-automation venture
 
-### **Top Music** — _April 2023 – May 2024_
+### **Top Music** — _April 2023 – July 2023_
 
 **Lead React Developer**
 
 - Defined the front-end architecture of a Christian music streaming platform with artist tipping, built the streaming interfaces and integrated tracking and Mangopay payments
 
-### **[Veepee](https://www.veepee.fr/)** — _October 2022 – February 2023_
+### **[Veepee](https://www.veepee.fr/)** — _October 2022 – January 2023_
 
 **React Developer**
 
 - Refactored the vacation booking flow and built new front-end components for the private sales platform
 
-### **[Deezer](https://www.deezer.com/)** — _January 2022 – October 2022_
+### **[Deezer](https://www.deezer.com/)** — _January 2022 – September 2022_
 
 **React Developer**
 
@@ -100,7 +100,7 @@ French telehealth platform and its coaching product Cercle. Full-stack across we
 
 ## Education
 
-**Bachelor in Project Management Web Development** (Sup'internet / Epitech Digital) — 2017
+**Web Project Manager (Manager de Projets Web)** (SUP'Internet) — 2014 – 2017
 
 ## Languages
 
