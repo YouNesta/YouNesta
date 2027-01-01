@@ -25,82 +25,90 @@ LinkedIn: [https://www.linkedin.com/in/younesb/](https://www.linkedin.com/in/you
 
 ## 📄 Resume
 
-**[Download my complete resume](Younes_Boulkaddid_CV.pdf)**
+**[Download my complete resume (English)](Younes_Boulkaddid_CV.pdf)** | **[CV en français](Younes_Boulkaddid_CV_FR.pdf)** ([version web](README.fr.md))
 
 ## Professional Summary
 
-Front-end and full-stack engineer working with React and TypeScript. Built a production MCP server for the Intercom Fin AI agent at Charles.co. Previously Senior Developer (Tech Lead) at Yakeey, in charge of the architecture, development and integration of AI-based real estate estimation models.
+Front-end and full-stack engineer, working with React since 2017. Built a production MCP server for the Intercom Fin AI agent at Charles.co. Previously Senior Developer (Tech Lead) at Yakeey, where I built the platform used to test and run AI-based real estate estimation models.
 
-## 💼 Professional Experience
+## Professional Experience
 
-### **[Charles.co](https://www.charles.co/)** — _February 2026 – Present_
+### **Charles.co** — _2026 – 2027_
 
 **Senior Full-Stack Engineer – Telehealth Platform**
 
-French telehealth platform and its coaching product Cercle. Full-stack across web, API and mobile.
+- Built an MCP server that lets the Intercom Fin AI agent answer patients about their consultations, prescriptions, bills and deliveries
+- Shipped patient-facing features across consultation, messaging, pharmacy and the Body Reset program (GraphQL)
+- Delivered features for the Cercle coaching app and its coach tools
+- Improved analytics, monitoring, CI and end-to-end tests, working with AWS
 
-- Built a production MCP server that lets the Intercom Fin AI agent answer patients from live order data (consultations, prescriptions, deliveries), with patient auth and monitoring
-- Shipped patient-facing features across the consultation, messaging and pharmacy flows, released behind feature flags and A/B tests
-- Extended the Cercle coaching app (Expo / React Native) and its coach tools
-- Reworked the analytics and monitoring integrations, CI and end-to-end tests
-
-### **[Yakeey](https://yakeey.com/)** — _July 2024 – January 2026_
+### **Ynexis / Yakeey** — _2024 – 2026_
 
 **Senior Developer (Tech Lead) – Real Estate Estimation**
 
-- Owned the architecture, development and integration of AI-based estimation models
-- Built internal tools to measure model performance, and maintained the sales and purchase platform
+- Built the platform used to test AI-based estimation models, review their results and put them to use
+- Supervised technical work and helped scope product features
+- Handled testing, production releases, performance and maintenance of the sales and purchase platform
 - Set up a design system shared by all the product interfaces
 
-### **Freelance Front-end Engineer** — _August 2023 – July 2024_
+### **Freelance** — _2023 – 2024_
 
-**Freelance Front-end Engineer**
+**Front-end Engineer**
 
-- **The Fountain** (Web3 community game platform): designed the front-end architecture, integrated Solana wallets and built randomized reward mechanics connected to SPL token treasuries
-- Worked on the Mfoundi Mall property management platform and prepared a home-automation venture
+- The Fountain (Web3 community game platform, 2024): front-end architecture, Solana wallets, randomized rewards connected to SPL token treasuries, and the Anchor/Rust program
+- Mfoundi Mall: front-end work on a property management platform
 
-### **Top Music** — _April 2023 – July 2023_
+### **Top Music** — _2023_
 
 **Lead React Developer**
 
-- Defined the front-end architecture of a Christian music streaming platform with artist tipping, built the streaming interfaces and integrated tracking and Mangopay payments
+- Defined the front-end architecture of a Christian music streaming platform with artist tipping; built the streaming interfaces, tracking and Mangopay payments
 
-### **[Veepee](https://www.veepee.fr/)** — _October 2022 – January 2023_
+### **Veepee** — _2022 – 2023_
 
 **React Developer**
 
-- Refactored the vacation booking flow and built new front-end components for the private sales platform
+- Refactored the vacation booking flow and built new components for the private sales platform
 
-### **[Deezer](https://www.deezer.com/)** — _January 2022 – September 2022_
+### **Deezer** — _2022_
 
 **React Developer**
 
 - Integrated a customer data platform, built marketing standalone pages and editorial content systems
 
-### **[Leboncoin](https://www.leboncoin.fr/)** — _July 2018 – January 2022_
+### **Leboncoin** — _2018 – 2022_
 
 **React Developer**
 
-- Migrated legacy booking and reservation flows to React, built purchase options and integrated payment and delivery APIs
+- Built the vehicle purchase journey with on-platform payment, and the used-vehicle warranty
+- Built direct purchase between individuals, with Mondial Relay delivery
+- Migrated legacy booking and reservation flows to React
+
+### **Freelance and early roles** — _2015 – 2018_
+
+**Freelance and early roles**
+
+The Machinery, madmoiZelle, Lemon Learning, WAMI Concept
 
 ## Technical Skills
 
-- **Front-end**: React, Next.js, React Native (Expo), TypeScript, JavaScript, Redux (Redux Toolkit), Zustand, TanStack Query (React Query), Vite, Tailwind
+- **Front-end**: React, Next.js, React Native (Expo), TypeScript, JavaScript, Redux, Zustand, TanStack Query, Vite, Tailwind
 - **Back-end & APIs**: Node.js, Express, Ruby on Rails, PostgreSQL, MongoDB, GraphQL, REST
-- **AI, testing & delivery**: MCP (Model Context Protocol), Intercom Fin, Jest, React Testing Library, Cypress, Storybook, CI/CD, Docker, AWS, Datadog
-- **Web3**: Solana, SPL Token, Phantom SDK, Wallet Adapter, Wagmi
+- **AI, testing & delivery**: Cursor (daily), MCP, Intercom Fin, ComfyUI, PostHog, Jest, React Testing Library, RSpec, Cypress, Storybook, CI/CD, Docker, AWS, Datadog
+- **Web3**: Solana, SPL Token, Phantom SDK, Wallet Adapter, Wagmi, Anchor (Rust)
 
 ## Projects
 
-- **Multi-agent organization**: a primary router agent dispatches to specialist agents (development, legal, home automation, training); runs scheduled routines and uses Home Assistant tools (MCP, Home Assistant)
-- **Agent memory**: persistent memory per person, workstream and preferences, plus an Obsidian knowledge base shared by all agents, including OpenBot; protected rules and separate secrets vault (Obsidian, Git, RAG)
-- **HomeCenter**: self-hosted server running OpenBot, n8n workflows and backups, with outage and recovery alerts in Home Assistant (Docker, n8n, MQTT, restic)
-- **Solana tools**: Jupiter Perpetuals dashboard for ROI and trade efficiency; deduplicated read-only wallet alerts verified against the blockchain (React, TypeScript, Solana, Helius)
-- **Deck Pet**: Stream Deck plugin with an animated creature mirroring the home in read-only mode; character art made with ComfyUI (TypeScript, Home Assistant, XState)
+- **YourNest**: training and content on AI, crypto and home automation
+- **Local AI image and video (ComfyUI)**: image and video workflows on Apple Silicon, with a custom Python node working around an upscaling bug
+- **AI agents**: specialised agents on OpenBot with a shared knowledge base
+- **Web3**: Jupiter Perpetuals dashboard and browser extension; USDC bridge prototype from Noble to Ethereum Sepolia (testnet)
+- **Home and streaming**: Twitch/OBS overlay; a Home Assistant integration for Binance (balances, prices); Deck Pet, a Stream Deck plugin I designed and directed, mostly coded by AI agents
+- **Other**: a game about hydration, built with React (2026)
 
 ## Education
 
-**Web Project Manager (Manager de Projets Web)** (SUP'Internet) — 2014 – 2017
+**Web Project Manager (Manager de Projets Web), Bachelor level** (SUP'Internet) — 2014 – 2017
 
 ## Languages
 
@@ -111,10 +119,6 @@ French: native. English: professional.
 ![GitHub Stats](https://github-readme-stats.vercel.app/api?username=YouNesta&show_icons=true&theme=dark&hide_border=true)
 
 ![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=YouNesta&layout=compact&theme=dark&hide_border=true)
-
-## 🎯 Availability
-
-Open to senior front-end and full-stack roles (React, TypeScript, AI & MCP), remote from Casablanca or on site in Casablanca.
 
 ---
 
