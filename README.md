@@ -33,7 +33,7 @@ Front-end and full-stack engineer working with React and TypeScript. Built a pro
 
 ## 💼 Professional Experience
 
-### **[Charles.co](https://www.charles.co/)** — _February 2026 (Current)_
+### **[Charles.co](https://www.charles.co/)** — _February 2026 – Present_
 
 **Senior Full-Stack Engineer – Telehealth Platform**
 
@@ -44,7 +44,6 @@ French telehealth platform (consultations, pharmacy, patient follow-up) and its 
 - Built pharmacy funnel and patient space features, such as the Body Reset program and a Withings smart scale section, plus an outro A/B test
 - Extended the Cercle mobile app (Expo / React Native) and the coach tools in Cercle Core on Stream Chat, and restricted coach access to patient data
 - Split the PostHog and Datadog integrations into feature-based modules, and improved CI, Dependabot and the E2E setup
-
 
 ### **[Ynexis / Yakeey](https://yakeey.com/)** — _2025_
 
@@ -67,19 +66,19 @@ French telehealth platform (consultations, pharmacy, patient follow-up) and its 
 
 - Defined the front-end architecture of a Christian music streaming platform with artist tipping, built the streaming interfaces and integrated tracking and Mangopay payments
 
-### **[VEEPEE](https://www.veepee.fr/)** — _October 2022 – February 2023_
+### **[Veepee](https://www.veepee.fr/)** — _October 2022 – February 2023_
 
 **React Developer**
 
 - Refactored the vacation booking flow and built new front-end components for the private sales platform
 
-### **[DEEZER](https://www.deezer.com/)** — _January 2022 – October 2022_
+### **[Deezer](https://www.deezer.com/)** — _January 2022 – October 2022_
 
 **React Developer**
 
-- Integrated a customer data platform, built marketing standalone pages and editorialized content systems
+- Integrated a customer data platform, built marketing standalone pages and editorial content systems
 
-### **[LEBONCOIN](https://www.leboncoin.fr/)** — _July 2018 – January 2022_
+### **[Leboncoin](https://www.leboncoin.fr/)** — _July 2018 – January 2022_
 
 **React Developer**
 
@@ -87,10 +86,10 @@ French telehealth platform (consultations, pharmacy, patient follow-up) and its 
 
 ## Technical Skills
 
-- **Front-end**: React, Next.js, React Native (Expo), TypeScript, JavaScript, Redux, Zustand, TanStack Query (React Query)
+- **Front-end**: React, Next.js, React Native (Expo), TypeScript, JavaScript, Redux (Redux Toolkit), Zustand, TanStack Query (React Query), Vite, Tailwind
 - **Back-end & APIs**: Node.js, Express, Ruby on Rails, PostgreSQL, MongoDB, GraphQL, REST
 - **AI, testing & delivery**: MCP (Model Context Protocol), Intercom Fin, Jest, React Testing Library, Cypress, Storybook, CI/CD, Docker, AWS, Datadog
-- **Web3**: Solana, SPL Token, Phantom SDK, Wagmi
+- **Web3**: Solana, SPL Token, Phantom SDK, Wallet Adapter, Wagmi
 
 ## 🛠️ Side Projects
 
@@ -113,7 +112,7 @@ French: native. English: professional.
 
 ## 🎯 Availability
 
-Currently open to new opportunities and interesting collaborations in Front-end and Full-stack development (React, TypeScript).
+Open to senior front-end and full-stack roles (React, TypeScript, AI & MCP), remote from Casablanca or on site in Casablanca.
 
 ---
 

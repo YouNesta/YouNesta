@@ -164,13 +164,6 @@ doc = SimpleDocTemplate(
 )
 
 
-def footer(canvas, document):
-    canvas.saveState()
-    canvas.setFont("CV", 8)
-    canvas.setFillColor(colors.HexColor("#555555"))
-    canvas.drawRightString(A4[0] - 1.7 * cm, 0.85 * cm, str(document.page))
-    canvas.restoreState()
-
-
-doc.build(content, onFirstPage=footer, onLaterPages=footer)
+# No page number: on a one-page CV it only adds noise, and text extraction reads it first.
+doc.build(content)
 output_path_final
